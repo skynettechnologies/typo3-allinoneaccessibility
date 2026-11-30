@@ -3,6 +3,7 @@ namespace Skynettechnologies\Allinoneaccessibility\Controller;
 
 use Skynettechnologies\Allinoneaccessibility\Property\TypeConverter\UploadedFileReferenceConverter;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Extbase\Property\PropertyMappingConfiguration;
 use TYPO3\CMS\Tstemplate\Controller\TypoScriptTemplateModuleController;
 use Psr\Http\Message\ResponseInterface;
@@ -99,99 +100,35 @@ class ToolController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
      *
      * @return ResponseInterface
      */
-    public function chatSettingsAction(): ResponseInterface
-    {
-       
-        $this->view->assign('action', 'chatSettings');
-        $this->view->assign('constant', $this->constants);
-        
-        $host = GeneralUtility::locationHeaderUrl( '/' );
-        $domain = parse_url($host, PHP_URL_HOST);
-        
-        // Query 'be_users' table
-        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable('be_users');
-        $result = $queryBuilder
-            ->select('*')
-            ->from('be_users')
-            ->executeQuery()
-            ->fetchAllAssociative();
-    
-        $user_name = $result[0]['username'] ?? '';
-        $user_email = $result[0]['email'] ?? '';
-        //Eu Logic Start
-        // EU script value fetch
+ public function chatSettingsAction(): ResponseInterface
+{
+    $host = GeneralUtility::locationHeaderUrl('/');
+    $domain = parse_url($host, PHP_URL_HOST);
 
+    // Get currently logged-in TYPO3 backend user
+    $backendUser = $GLOBALS['BE_USER']->user ?? [];
+?>
+<style>
+    .typo3-backend-component-filestorage-browser, .typo3-backend-component-page-browser, .typo3-backend-component-page-position-select, .typo3-backend-navigation-component-filestoragetree, .typo3-backend-navigation-component-formeditortree, .typo3-backend-navigation-component-pagetreeSpecificity: (0,0,1)
+ {
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+}
+</style>
+<?php
+    $username = $backendUser['username'] ?? '';
+    $useremail = $backendUser['email'] ?? '';
 
-
-
-    // ---------- FIRST API (ipapi) ----------
-    $apiUrl1 = "https://ipapi.co/json/";
-
-    $ch = curl_init($apiUrl1);
-    curl_setopt_array($ch, [
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_SSL_VERIFYPEER => false,
-        CURLOPT_TIMEOUT => 5,
+    // Assign variables to Fluid template
+    $this->view->assignMultiple([
+        'action' => 'chatSettings',
+        'constant' => $this->constants,
+        'username' => $username,
+        'useremail' => $useremail,
+        'domain' => $domain,
     ]);
 
-    $response = curl_exec($ch);
-    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    curl_close($ch);
-
-    $data = json_decode($response, true);
-
-    // Check if valid response
-    if ($httpCode === 200 && !empty($data) && isset($data['in_eu'])) {
-        $isEU = $data['in_eu'] ? 1 : 0;
-        
-    } else {
-
-        // ---------- SECOND API (ipwho) ----------
-        $ip = $_SERVER['REMOTE_ADDR'];
-
-        // Handle proxy / VPN / Cloudflare
-        if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-            $ip = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'])[0];
-        }
-
-        $apiUrl2 = "https://ipwho.is/" . trim($ip);
-
-        $ch = curl_init($apiUrl2);
-        curl_setopt_array($ch, [
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_SSL_VERIFYPEER => false,
-            CURLOPT_TIMEOUT => 5,
-        ]);
-
-        $response = curl_exec($ch);
-        curl_close($ch);
-
-        $data = json_decode($response, true);
-
-        if (!empty($data) && isset($data['is_eu'])) {
-            $isEU = $data['is_eu'] ? 1 : 0;
-        } else {
-            // Default fallback (if both APIs fail)
-            $isEU = 0;
-        }
-    }
-
-    // Your final logic
-    $iseu = $isEU ? 0 : 1;
-
-
-
-        //End Eu logic
-        // Assign variables to the view
-        $this->view->assignMultiple([
-            'action' => 'chatSettings',
-            'constant' => $this->constants,
-            'username' => $user_name,
-            'useremail' => $user_email,
-            'domain' => $domain,
-            'is_eu' => $iseu,
-        ]);
-    
-        return $this->htmlResponse();
-    }
+    return $this->htmlResponse();
+}
 }
