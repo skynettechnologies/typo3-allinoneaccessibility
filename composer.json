@@ -1,9 +1,11 @@
+
 {
     "name": "skynettechnologies/typo3-allinoneaccessibility",
     "type": "typo3-cms-extension",
-    "description": "All in One Accessibility widget improves Typo3 website ADA compliance and browser experience for ADA, WCAG 2.1 & 2.2, Section 508, Australian DDA, European EAA EN 301 549, UK Equality Act (EA), Israeli Standard 5568, California Unruh, Ontario AODA, Canada ACA, German BITV, France RGAA, Brazilian Inclusion Law (LBI 13.146/2015), Spain UNE 139803:2012, JIS X 8341 (Japan), Italian Stanca Act and Switzerland DDA Standards.",
+    "description": "All in One Accessibility® - widget improves Typo3 website ADA compliance and browser experience for ADA, WCAG 2.1 & 2.2, Section 508, Australian DDA, European EAA EN 301 549, UK Equality Act (EA), Israeli Standard 5568, California Unruh, Ontario AODA, Canada ACA, German BITV, France RGAA, Brazilian Inclusion Law (LBI 13.146/2015), Spain UNE 139803:2012, JIS X 8341 (Japan), Italian Stanca Act and Switzerland DDA Standards",
+    "license": "GPL-3.0-or-later",
     "require": {
-        "typo3/cms-core": "^14"
+        "typo3/cms-core": "^13 || ^14"
     },
     "autoload": {
         "psr-4": {
@@ -21,7 +23,11 @@
         "typo3/cms": {
             "cms-package-dir": "{$vendor-dir}/typo3/cms",
             "web-dir": ".Build/public",
-            "extension-key": "allinoneaccessibility"
+            "extension-key": "allinoneaccessibility",
+            "version": "13.0.6",
+            "Package": {
+                "providesPackages": {}
+            }
         }
     }
 }

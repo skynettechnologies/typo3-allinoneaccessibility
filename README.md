@@ -1,8 +1,8 @@
-# All in One Accessibility® – Free ADA Accessibility Widget for TYPO3
+# All in One Accessibility® – Free ADA/EAA Accessibility Widget for TYPO3
 
-This [free TYPO3 accessibility extension](https://www.skynettechnologies.com/typo3-accessibility-extension) makes your website more usable for people with visual, auditory, motor, or cognitive disabilities. It supports assistive technologies and helps align with WCAG 2.1, 2.2, ADA, EAA, Section 508, France RGAA, California Unruh, European EAA EN 301 549, UK Equality Act, Spain UNE 139803:2012, Australian DDA, Israeli Standard 5568, UAE Disability Act (Federal Law No. 29 of 2006), Saudi Web Accessibility Standards, Qatar National e-Accessibility Policy, Ontario AODA, Canada ACA, German BITV, Brazilian Inclusion Law (LBI 13.146/2015), JIS X 8341 (Japan), Italian Stanca Act, Indian RPwD Act, Switzerland DDA, and other [accessibility standards](https://www.skynettechnologies.com/accessibility-standards).
+This [free TYPO3 accessibility Extension](https://www.skynettechnologies.com/typo3-accessibility-extension) makes your website more usable for people with visual, auditory, motor, or cognitive disabilities. It supports assistive technologies and helps align with WCAG 2.1, 2.2, ADA, EAA, Section 508, France RGAA, California Unruh, European EAA EN 301 549, UK Equality Act, Spain UNE 139803:2012, Australian DDA, Israeli Standard 5568, UAE Disability Act (Federal Law No. 29 of 2006), Saudi Web Accessibility Standards, Qatar National e-Accessibility Policy, Ontario AODA, Canada ACA, German BITV, Brazilian Inclusion Law (LBI 13.146/2015), JIS X 8341 (Japan), Italian Stanca Act, Indian RPwD Act, Switzerland DDA, and other [accessibility standards](https://www.skynettechnologies.com/accessibility-standards).
 
-This lightweight [free ADA accessibility widget](https://www.skynettechnologies.com/free-website-accessibility-widget) quickly adds essential accessibility features that support inclusive browsing and compliance efforts.
+This lightweight [free ADA/EAA accessibility widget](https://www.skynettechnologies.com/free-website-accessibility-widget) quickly adds essential accessibility features that support inclusive browsing and compliance efforts.
 
 ## Highlights
 
@@ -39,33 +39,33 @@ Businesses, developers, agencies, content teams, ecommerce brands, educational i
 - Free support from our team for installation and queries.
 - Core features at no cost.
 
-## Free vs Pro
+## Free vs Paid
 
 See the full [free widget vs paid app comparison](https://www.skynettechnologies.com/installation-guide/free-vs-paid-accessibility-widget-comparison-video).
 
 ## Security and Privacy
 
-- This free accessibility extension follows several data and application security practices, including ISO 9001:2015 & ISO 27001:2022, GDPR, CCPA, COPPA, HIPAA, and SOC 2 Type II.
+- This free accessibility Extension follows several data and application security practices, including ISO 9001:2015 & ISO 27001:2022, GDPR, CCPA, COPPA, HIPAA, and SOC 2 Type II.
 - Skynet Technologies USA LLC is an organizational member of IAAP and W3C.
-- No personal data is intentionally stored by the extension itself.
+- No personal data is intentionally stored by the Extension itself.
 - Site owners are responsible for reviewing their own compliance requirements.
 
 ## Limitations
 
 - Some advanced features require a commercial subscription and Paid Add-ons.
-- The extension improves accessibility and usability but is not a full replacement for manual WCAG remediation.
+- The Extension improves accessibility and usability but is not a full replacement for manual WCAG remediation.
 
-For more details, visit [**TYPO3 accessibility extension**](https://www.skynettechnologies.com/typo3-accessibility-extension).
+For more details, visit [**TYPO3 accessibility Extension**](https://www.skynettechnologies.com/typo3-accessibility-extension).
 
 ## FAQs
 
-**Does this free accessibility extension support multilingual TYPO3 sites?**
+**Does this free accessibility Extension support multilingual TYPO3 sites?**
 
 Yes. It supports 190+ languages.
 
 **Which languages do the screen reader, virtual keyboard, and other advanced features support?**
 
-In the paid app, Screen Reader, Talk & Type, and Live Site Translation support 50+ languages; the Virtual Keyboard supports 40+ languages; Voice Navigation supports 15+ languages; Dictionary Search supports 20+ languages. [See language support details](https://www.skynettechnologies.com/all-in-one-accessibility/languages).
+The widget interface supports 190+ languages. In the paid app, Screen Reader supports 100+, Voice Navigation 50+, Talk & Type 50+, Virtual Keyboard 40+, Dictionary Search 20+, and Live Site Translation 160+. [See language support details](https://www.skynettechnologies.com/all-in-one-accessibility/languages).
 
 **How can I upgrade from the free widget to the paid app?**
 
@@ -73,11 +73,15 @@ Upgrade to a paid subscription with 100+ advanced features. Check out the [upgra
 
 **What additional features are available in the paid version?**
 
-The paid app includes a screen reader, voice navigation, talk & type, virtual keyboard, dictionary search, 12 accessibility profiles tailored for different disability groups, Libras (Brazilian Sign Language), automated compliance accessibility reports, AI-based remediation guidelines, and more. Explore the [paid accessibility app](https://www.skynettechnologies.com/all-in-one-accessibility) and buy now.
+The paid app includes a screen reader, voice navigation, talk & type, virtual keyboard, dictionary search, 12 accessibility profiles tailored for different disability groups, Libras (Brazilian Sign Language), American Sign Language, automated compliance accessibility reports, AI-based remediation guidelines, and more. Explore the [paid accessibility app](https://www.skynettechnologies.com/all-in-one-accessibility) and buy now.
 
-**Can I try Pro before buying?**
+**Can I try the paid app before buying?**
 
-Yes. Pro comes with a [10-day free trial](https://ada.skynettechnologies.us/trial-subscription) that includes all features.
+Yes. The paid app comes with a [10-day free trial](https://ada.skynettechnologies.us/trial-subscription) that includes all features.
+
+**Which themes are supported?**
+
+Camino, and many more.
 
 ## Supported Languages (190+)
 
@@ -85,56 +89,48 @@ English (USA), English (UK), English (Australian), English (Canadian), English (
 
 ## Prerequisites
 
-- TYPO3 13
-- Administrator access to the TYPO3 backend
+- Tested and verified on TYPO3 CMS 13 and 14.
 
 ## Installation
 
-**Option 1 – Composer**
+### Steps
 
-1. Open a terminal and go to your TYPO3 project:
+To install the plugin, follow these instructions.
 
-   ```bash
+## Using Composer
+
+Requirements
+
+Must have installed your project used by composer.
+
+1. Open your terminal and go to your Typo3 project:
+
    cd /path/to/project
-   ```
 
-2. Install the extension with Composer:
+2. Then tell Composer to load the plugin:
 
-   ```bash
    composer require skynettechnologies/typo3-allinoneaccessibility
-   ```
 
-**Option 2 – ZIP upload**
+3. In the Control Panel, go to Skynet Technologies → All in One Accessibility.
 
-1. Upload the extension ZIP file through the TYPO3 Extension Manager.
-2. Activate the extension.
+## Using download zip
 
-**Activate or deactivate**
+1. Zip File upload using plugin manager.
 
-1. Go to **Extensions**.
-2. Find **All in One Accessibility** in the list.
-3. Use the **Enable** or **Disable** toggle.
+2. Then active the plugin:
 
-Package name: `skynettechnologies/typo3-allinoneaccessibility`
+3. In the Control Panel, go to Skynet Technologies → All in One Accessibility.
 
-Check out our [**TYPO3 WCAG accessibility widget installation steps**](https://www.skynettechnologies.com/blog/accessibility-widget-installation-for-typo3-website). Watch the [**TYPO3 installation video guide**](https://www.skynettechnologies.com/all-in-one-accessibility/installation-guide/typo3-accessibility-extension).
+## Activation and Deactivation
+1. Navigate to **Extensions**.
+2. Locate *All in One Accessibility* in the list.
+3. Use the **Enable** or **Disable** toggle to activate or deactivate the extension as needed.
 
-## Configuration
 
-Configure the widget from the TYPO3 admin panel.
-
-**Path:** Skynettechnologies → All in One Accessibility
-
-**Steps:**
-
-1. Log in to the TYPO3 admin panel.
-2. Navigate to Skynettechnologies → All in One Accessibility.
-3. Configure options (color, icon type, position, size).
-4. Save your changes.
+## Live Demo
+https://typo3.skynettechnologies.us/
 
 ## Demo
-
-Live demo: [https://typo3.skynettechnologies.us/](https://typo3.skynettechnologies.us/)
 
 See how the widget performs with improved accessibility features:
 
@@ -148,6 +144,7 @@ To avoid CORS policy issues, ensure the following URLs are allowed on your websi
 | --- | --- | --- |
 | https://\*.skynettechnologies.com | Skynet Technologies (Global Domain) | API access and resources |
 | https://\*.skynettechnologies.us | Skynet Technologies (US Domain) | API access and resources |
+| https://skynetaccessibilityscan.com | SkynetAccessibility Scanner | Accessibility scan results and score |
 | https://\*.googleapis.com | Google APIs | Services like Fonts, Translation |
 | https://\*.gstatic.com | Fonts APIs | Custom Fonts |
 | https://vlibras.gov.br | VLibras – Brazilian Sign Language Service | Sign Language |
@@ -162,10 +159,8 @@ To avoid CORS policy issues, ensure the following URLs are allowed on your websi
 
 ## Documentation
 
-- [**TYPO3 Accessibility extension**](https://www.skynettechnologies.com/typo3-accessibility-extension)
-- [**How to install the accessibility extension on TYPO3?**](https://www.skynettechnologies.com/all-in-one-accessibility/installation-guide/typo3-accessibility-extension)
-- [**TYPO3 accessibility extension installation steps**](https://www.skynettechnologies.com/blog/accessibility-widget-installation-for-typo3-website)
-- [**How does accessibility widget work?**](https://www.skynettechnologies.com/all-in-one-accessibility/demo-video)
+- [**TYPO3 Accessibility Extension**](https://www.skynettechnologies.com/typo3-accessibility-extension)
+- [**How to install the accessibility widget on TYPO3**](https://www.skynettechnologies.com/blog/accessibility-widget-installation-for-typo3-website)
 - [**Free Accessibility Widget Features Guide**](https://www.skynettechnologies.com/sites/default/files/Free-Accessibility-Widget-Features-Guide.pdf)
 - [**Free Widget vs Paid App Comparison**](https://www.skynettechnologies.com/installation-guide/free-vs-paid-accessibility-widget-comparison-video)
 
@@ -223,7 +218,7 @@ Remove the Skynet Technologies logo and all footer links, popups, the "report a 
 
 [**Instant Live Site Translations**](https://www.skynettechnologies.com/all-in-one-accessibility/addons#accessibility-widget-add-ons)
 
-Translate your website into over 190 languages instantly to enhance accessibility for non-native speakers, individuals with language acquisition difficulties, and those with learning disabilities.
+Translate your website into 160+ languages instantly to enhance accessibility for non-native speakers, individuals with language acquisition difficulties, and those with learning disabilities.
 
 [**Modify Accessibility Menu**](https://www.skynettechnologies.com/all-in-one-accessibility/addons#accessibility-widget-add-ons)
 
@@ -259,15 +254,11 @@ For more details, explore [**accessibility partnership opportunities**](https://
 
 ## Credits
 
-This extension is developed and maintained by [website accessibility remediation company](https://www.skynettechnologies.com/) – Skynet Technologies USA LLC.
+This Extension is developed and maintained by [website accessibility remediation company](https://www.skynettechnologies.com/) – Skynet Technologies USA LLC.
 
 ## Current Maintainers
 
 - [**Skynet Technologies USA LLC**](https://github.com/skynettechnologies)
-
-## License
-
-[MIT](LICENSE) © Skynet Technologies USA LLC
 
 ---
 

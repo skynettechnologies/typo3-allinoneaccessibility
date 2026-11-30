@@ -3,6 +3,7 @@ namespace Skynettechnologies\Allinoneaccessibility\Controller;
 
 use Skynettechnologies\Allinoneaccessibility\Property\TypeConverter\UploadedFileReferenceConverter;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Extbase\Property\PropertyMappingConfiguration;
 use TYPO3\CMS\Tstemplate\Controller\TypoScriptTemplateModuleController;
 use Psr\Http\Message\ResponseInterface;
@@ -99,101 +100,35 @@ class ToolController extends \TYPO3\CMS\Extbase\Mvc\Controller\ActionController
      *
      * @return ResponseInterface
      */
-    public function chatSettingsAction(): ResponseInterface
-    {
-       
-        $this->view->assign('action', 'chatSettings');
-        $this->view->assign('constant', $this->constants);
-        
-        $host = GeneralUtility::locationHeaderUrl( '/' );
-        $domain = parse_url($host, PHP_URL_HOST);
-        
-        // Query 'be_users' table
-        $queryBuilder = GeneralUtility::makeInstance(ConnectionPool::class)->getQueryBuilderForTable('be_users');
-        $result = $queryBuilder
-            ->select('*')
-            ->from('be_users')
-            ->executeQuery()
-            ->fetchAllAssociative();
-    
-        $user_name = $result[0]['username'] ?? '';
-        $user_email = $result[0]['email'] ?? '';
-        //Eu Logic Start
-        // EU script value fetch
+ public function chatSettingsAction(): ResponseInterface
+{
+    $host = GeneralUtility::locationHeaderUrl('/');
+    $domain = parse_url($host, PHP_URL_HOST);
 
-        session_start();
+    // Get currently logged-in TYPO3 backend user
+    $backendUser = $GLOBALS['BE_USER']->user ?? [];
+?>
+<style>
+    .typo3-backend-component-filestorage-browser, .typo3-backend-component-page-browser, .typo3-backend-component-page-position-select, .typo3-backend-navigation-component-filestoragetree, .typo3-backend-navigation-component-formeditortree, .typo3-backend-navigation-component-pagetreeSpecificity: (0,0,1)
+ {
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+}
+</style>
+<?php
+    $username = $backendUser['username'] ?? '';
+    $useremail = $backendUser['email'] ?? '';
 
-        /* -------------------------------------------
-        GET VISITOR DATA (SESSION LIKE JS)
-        ----------------------------------------------*/
+    // Assign variables to Fluid template
+    $this->view->assignMultiple([
+        'action' => 'chatSettings',
+        'constant' => $this->constants,
+        'username' => $username,
+        'useremail' => $useremail,
+        'domain' => $domain,
+    ]);
 
-        if (!empty($_SESSION['visitor_data'])) {
-
-            // Fetch from session
-            $visitorData = $_SESSION['visitor_data'];
-            error_log('[AIOA] Visitor data fetched from SESSION');
-
-        } else {
-
-            error_log('[AIOA] Visitor data NOT found in session. Calling ipapi.');
-
-            $apiUrl = "https://ipapi.co/json/";
-
-            $ch = curl_init($apiUrl);
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-            curl_setopt($ch, CURLOPT_TIMEOUT, 5);
-
-            $response = curl_exec($ch);
-            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            curl_close($ch);
-
-            if ($httpCode === 200 && $response) {
-
-                $data = json_decode($response, true);
-
-                $visitorData = [
-                    'country_code' => $data['country_code'] ?? 'Unknown',
-                    'in_eu'        => $data['in_eu'] ?? false
-                ];
-
-            } else {
-
-                // Fallback
-                $visitorData = [
-                    'country_code' => 'Unknown',
-                    'in_eu'        => false
-                ];
-            }
-
-            // Save to session
-            $_SESSION['visitor_data'] = $visitorData;
-        }
-
-        /* -------------------------------------------
-        EU LOGIC (ONLY VALUE YOU NEED)
-        ----------------------------------------------*/
-
-        $inEU = $visitorData['in_eu'] ?? false;
-
-        /**
-         * SAME AS JS:
-         * in_eu = true  → is_eu = 0
-         * in_eu = false → is_eu = 1
-         */
-        $is_eu = $inEU ? 0 : 1;
-
-        //End Eu logic
-        // Assign variables to the view
-        $this->view->assignMultiple([
-            'action' => 'chatSettings',
-            'constant' => $this->constants,
-            'username' => $user_name,
-            'useremail' => $user_email,
-            'domain' => $domain,
-            'is_eu' => $is_eu,
-        ]);
-    
-        return $this->htmlResponse();
-    }
+    return $this->htmlResponse();
+}
 }
